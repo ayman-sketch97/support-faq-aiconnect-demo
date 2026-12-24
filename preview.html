@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sample Workspace support | Offline preview</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge"><span class="dot" aria-hidden="true"></span> Offline preview</div>
+      <h1>Sample Workspace support</h1>
+      <p>Ask about a fictional workspace. This preview uses a small help center and fixed rules, not an AI model.</p>
+    </header>
+    <section class="panel" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">Support chat</h2>
+      <div class="chips" role="group" aria-label="Try a sample question">
+        <button type="button" data-question="My invite expired. What should I do?">Expired invite</button>
+        <button type="button" data-question="How do I download my invoice?">Download invoice</button>
+        <button type="button" data-question="Can I get a refund?">A question not covered</button>
+      </div>
+      <form id="question-form" novalidate>
+        <label for="question">Your question</label>
+        <div class="controls">
+          <input id="question" name="question" type="text" maxlength="180" placeholder="How do I export a CSV?" autocomplete="off" aria-describedby="privacy-note">
+          <button class="primary" type="submit">Ask</button>
+        </div>
+        <p id="privacy-note" class="small">Use fictional details. Don't enter passwords or account information.</p>
+      </form>
+      <p id="feedback" class="notice" role="alert" hidden></p>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true"></section>
+      <button id="draft-button" class="secondary" type="button" hidden>Draft a handoff</button>
+      <section id="draft" aria-live="polite"></section>
+      <details id="details" hidden>
+        <summary>See what the tools returned</summary>
+        <pre id="trace"></pre>
+      </details>
+    </section>
+    <footer>Fictional product and policies. Handoff drafts stay on this page. Nothing is sent.</footer>
+  </main>
+  <script type="module" src="./src/preview.mjs"></script>
+</body>
+</html>
